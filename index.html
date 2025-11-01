@@ -1,0 +1,2439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>张恩实 - 官方应援网站</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  
+
+  
+  <!-- 统一的 Tailwind 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1E88E5', // 蓝色主题
+            secondary: '#FF9800', // 橙色辅助色
+            accent: '#4CAF50', // 绿色强调色
+            dark: '#2C3E50',
+            light: '#F8F9FA'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          animation: {
+            'float': 'float 3s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shine': 'shine 2s ease-in-out infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            shine: {
+              '0%, 100%': { backgroundPosition: '200% center' },
+            }
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .text-shadow-lg {
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.5);
+      }
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .bg-blur {
+        backdrop-filter: blur(8px);
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .shine-effect {
+        position: relative;
+        overflow: hidden;
+      }
+      .shine-effect::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0) 0%,
+          rgba(255, 255, 255, 0.3) 50%,
+          rgba(255, 255, 255, 0) 100%
+        );
+        transform: rotate(30deg);
+        animation: shine 3s infinite;
+      }
+    }
+  </style>
+  
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F8F9FA;
+      color: #2C3E50;
+    }
+    
+    .hero-section {
+      background: linear-gradient(135deg, #1E88E5 0%, #2196F3 100%);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      z-index: 0;
+    }
+    
+    .nav-link {
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: #FF6B8B;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.03);
+    }
+    
+    .gallery-item img {
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .news-card {
+      transition: all 0.3s ease;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    
+    .news-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .test-option {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .test-option:hover {
+      transform: translateX(10px);
+    }
+    
+    .test-option.selected {
+      background: rgba(30, 136, 229, 0.1);
+      border-color: #1E88E5;
+    }
+    
+    .test-option.correct {
+      background-color: rgba(46, 204, 113, 0.1);
+      border-color: #2ECC71;
+    }
+    
+    .test-option.incorrect {
+      background-color: rgba(231, 76, 60, 0.1);
+      border-color: #E74C3C;
+    }
+    
+    .message-input {
+      transition: all 0.3s ease;
+    }
+    
+    .message-input:focus {
+      box-shadow: 0 0 0 3px rgba(107, 206, 255, 0.3);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #1E88E5 0%, #42A5F5 100%);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(30, 136, 229, 0.3);
+    }
+    
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s ease;
+    }
+    
+    .btn-primary:hover::after {
+      left: 100%;
+    }
+    
+    .btn-secondary {
+      background: linear-gradient(135deg, #6BCEFF 0%, #8ED1FF 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(107, 206, 255, 0.3);
+    }
+    
+    .badge {
+      transition: all 0.3s ease;
+    }
+    
+    .badge:hover {
+      transform: scale(1.05);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      border-radius: 50%;
+      animation: confetti-fall 3s ease-in-out infinite;
+      z-index: 1000;
+      pointer-events: none;
+    }
+    
+    @keyframes confetti-fall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    .progress-bar {
+      height: 8px;
+      background-color: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1E88E5, #4CAF50);
+      border-radius: 4px;
+      transition: width 0.5s ease;
+    }
+    
+    .quote-container {
+      position: relative;
+      padding: 2rem;
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .quote-container::before {
+      content: '"';
+      position: absolute;
+      top: -10px;
+      left: 10px;
+      font-size: 4rem;
+      color: rgba(30, 136, 229, 0.3);
+      font-family: Georgia, serif;
+    }
+    
+    .quote-container::after {
+      content: '"';
+      position: absolute;
+      bottom: -20px;
+      right: 10px;
+      font-size: 4rem;
+      color: rgba(30, 136, 229, 0.3);
+      font-family: Georgia, serif;
+    }
+    
+    .social-icon {
+      transition: all 0.3s ease;
+    }
+    
+    .social-icon:hover {
+      transform: translateY(-5px) rotate(10deg);
+    }
+    
+    .count-animation {
+      display: inline-block;
+    }
+    
+    .wave-animation {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='1' d='M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,181.3C960,181,1056,203,1152,202.7C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-repeat: no-repeat;
+      animation: wave 10s linear infinite;
+    }
+    
+    @keyframes wave {
+      0% { background-position-x: 0; }
+      100% { background-position-x: 1440px; }
+    }
+    
+    .test-result {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .test-question {
+      display: none;
+    }
+    
+    .test-question.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    
+    .character-badge {
+      transition: all 0.3s ease;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    
+    .character-badge.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .character-badge:hover {
+      transform: scale(1.05);
+    }
+    
+    .bg-pattern {
+      background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%231E88E5' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <nav class="fixed top-0 left-0 w-full bg-white bg-opacity-90 backdrop-blur-md z-50 shadow-sm">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center">
+          <a href="#" class="text-2xl font-bold text-primary flex items-center">
+            <i class="fa fa-star mr-2"></i>
+            <span>张恩实应援站</span>
+          </a>
+        </div>
+        
+        <!-- 桌面导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#home" class="nav-link active font-medium">首页</a>
+          <a href="#about" class="nav-link font-medium">关于恩实</a>
+          <a href="#gallery" class="nav-link font-medium">相册</a>
+          <a href="#news" class="nav-link font-medium">最新资讯</a>
+          <a href="#test" class="nav-link font-medium">趣味测试</a>
+          <a href="#quotes" class="nav-link font-medium">金句论述</a>
+          <a href="#messages" class="nav-link font-medium">留言板</a>
+        </div>
+        
+        <!-- 移动端菜单按钮 -->
+        <div class="md:hidden">
+          <button id="menu-toggle" class="text-dark focus:outline-none">
+            <i class="fa fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+      
+      <!-- 移动端导航菜单 -->
+      <div id="mobile-menu" class="md:hidden hidden mt-4 pb-4">
+        <a href="#home" class="block py-2 text-primary font-medium">首页</a>
+        <a href="#about" class="block py-2 font-medium">关于恩实</a>
+        <a href="#gallery" class="block py-2 font-medium">相册</a>
+        <a href="#news" class="block py-2 font-medium">最新资讯</a>
+        <a href="#test" class="block py-2 font-medium">趣味测试</a>
+        <a href="#quotes" class="block py-2 font-medium">金句论述</a>
+        <a href="#messages" class="block py-2 font-medium">留言板</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 首页/英雄区 -->
+  <section id="home" class="hero-section flex items-center justify-center relative pt-16">
+    <div class="container mx-auto px-4 py-20 z-10">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0" data-aos="fade-right" data-aos-duration="1000">
+          <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 text-shadow-lg">
+            张恩实
+            <span class="block text-2xl md:text-3xl mt-2 text-accent">官方应援网站</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white mb-8 max-w-lg mx-auto md:mx-0">
+          欢迎来到张恩实的官方应援网站，这里是所有恩实粉丝的聚集地。
+          一起支持我们阳光帅气的二次元偶像吧！
+        </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <a href="#about" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">
+              了解更多
+            </a>
+            <a href="#test" class="btn-secondary text-white font-bold py-3 px-8 rounded-full shadow-lg">
+              开始测试
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+          <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-white shadow-xl animate-float">
+            <img src="恩实/profile.jpg" 
+                 alt="张恩实" 
+                 class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+        <div class="bg-white bg-opacity-20 backdrop-blur-md p-6 rounded-lg shadow-lg">
+          <div class="text-4xl font-bold text-white mb-2 count-animation" data-target="120">0</div>
+          <p class="text-white">粉丝数量 (万)</p>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-md p-6 rounded-lg shadow-lg">
+          <div class="text-4xl font-bold text-white mb-2 count-animation" data-target="36">0</div>
+          <p class="text-white">音乐作品</p>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-md p-6 rounded-lg shadow-lg">
+          <div class="text-4xl font-bold text-white mb-2 count-animation" data-target="12">0</div>
+          <p class="text-white">演唱会</p>
+        </div>
+        <div class="bg-white bg-opacity-20 backdrop-blur-md p-6 rounded-lg shadow-lg">
+          <div class="text-4xl font-bold text-white mb-2 count-animation" data-target="8">0</div>
+          <p class="text-white">代言品牌</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="wave-animation"></div>
+  </section>
+
+  <!-- 关于恩实 -->
+  <section id="about" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">关于恩实</h2>
+        <div class="w-24 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          张恩实是一位充满活力和魅力的二次元偶像，以其阳光的笑容和出色的表演赢得了众多粉丝的喜爱。
+        </p>
+      </div>
+      
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <div class="md:w-1/2" data-aos="fade-right">
+          <img src="恩实/daily.jpg" 
+               alt="张恩实日常照" 
+               class="w-full rounded-lg shadow-xl">
+        </div>
+        <div class="md:w-1/2" data-aos="fade-left" data-aos-delay="200">
+          <h3 class="text-2xl font-bold mb-6 text-primary">个人简介</h3>
+          <ul class="space-y-4">
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">姓名</h4>
+                <p>张恩实</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">生日</h4>
+                <p>6月18日</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">星座</h4>
+                <p>双子座</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">身高</h4>
+                <p>178cm</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">特长</h4>
+                <p>唱歌、跳舞、配音</p>
+              </div>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-star text-primary mt-1 mr-3"></i>
+              <div>
+                <h4 class="font-bold">爱好</h4>
+                <p>阅读、运动、音乐创作</p>
+              </div>
+            </li>
+          </ul>
+          
+          <div class="mt-8 flex space-x-4">
+            <a href="#" class="social-icon bg-primary bg-opacity-10 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="social-icon bg-primary bg-opacity-10 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="social-icon bg-primary bg-opacity-10 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon bg-primary bg-opacity-10 text-primary w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-20" data-aos="fade-up">
+        <div class="quote-container max-w-3xl mx-auto">
+          <p class="text-xl text-center italic text-gray-700">
+            "音乐是我的灵魂，舞台是我的生命。感谢每一位支持我的粉丝，是你们让我的梦想变得更加闪耀。"
+          </p>
+          <p class="text-right mt-4 font-bold text-primary">— 张恩实</p>
+        </div>
+      </div>
+      
+      <div class="mt-12 text-center" data-aos="fade-up">
+        <button id="load-personal-info-btn" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">
+          <i class="fa fa-file-text-o mr-2"></i>加载更多个人信息
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 个人信息详情模态框 -->
+  <div id="personal-info-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-lg shadow-2xl max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+      <div class="p-6 border-b">
+        <div class="flex justify-between items-center">
+          <h3 class="text-2xl font-bold text-primary">个人详细信息</h3>
+          <button id="close-info-modal-btn" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+            <i class="fa fa-times text-2xl"></i>
+          </button>
+        </div>
+      </div>
+      <div class="p-6">
+        <p class="text-gray-600 mb-4">选择要查看的个人信息文件：</p>
+        <div class="space-y-3 mb-6">
+          <div class="personal-info-option p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer" data-file="成为闸门弟子的123@.docx">
+            <i class="fa fa-file-word-o text-primary mr-2"></i>
+            <span>成为闸门弟子的123@.docx</span>
+          </div>
+          <div class="personal-info-option p-3 border border-gray-200 rounded hover:bg-gray-50 cursor-pointer" data-file="致 张老师未来的学生们.docx">
+            <i class="fa fa-file-word-o text-primary mr-2"></i>
+            <span>致 张老师未来的学生们.docx</span>
+          </div>
+        </div>
+        <div id="personal-info-content" class="mt-6 p-4 bg-gray-50 rounded">
+          <p class="text-gray-500 text-center">请选择一个文件查看详情</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 相册 -->
+  <section id="gallery" class="py-20 bg-gray-50 bg-pattern">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">恩实相册</h2>
+        <div class="w-24 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          这里收集了恩实的精彩瞬间，从舞台表演到日常生活，记录她的成长与魅力。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+          <img src="恩实/cherry.jpg" 
+               alt="张恩实樱花写真" 
+               class="w-full h-80 object-cover">
+          <div class="p-4 bg-white">
+            <h3 class="font-bold text-lg mb-2">樱花写真</h3>
+            <p class="text-gray-600 text-sm">2023年春季拍摄</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+          <img src="恩实/stage.jpg" 
+               alt="张恩实舞台表演" 
+               class="w-full h-80 object-cover">
+          <div class="p-4 bg-white">
+            <h3 class="font-bold text-lg mb-2">舞台表演</h3>
+            <p class="text-gray-600 text-sm">2023年全国巡演</p>
+          </div>
+        </div>
+        
+        <div class="gallery-item" data-aos="fade-up" data-aos-delay="300">
+          <img src="恩实/casual.jpg" 
+               alt="张恩实日常照" 
+               class="w-full h-80 object-cover">
+          <div class="p-4 bg-white">
+            <h3 class="font-bold text-lg mb-2">日常时光</h3>
+            <p class="text-gray-600 text-sm">运动后的休闲时刻</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">
+          查看更多照片
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 视频专区 -->
+  <section id="videos" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">恩实视频</h2>
+        <div class="w-24 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          欣赏恩实的精彩视频，包括舞台表演、访谈和日常生活记录。
+        </p>
+      </div>
+      
+      <!-- 主要视频播放器 -->
+      <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl mb-12" data-aos="fade-up">
+        <div class="aspect-w-16 aspect-h-9">
+          <video id="main-video" class="w-full h-full object-contain" controls poster="恩实/stage.jpg">
+            <source src="#" type="video/mp4">
+            您的浏览器不支持视频播放。请更新浏览器版本或使用其他浏览器。
+          </video>
+        </div>
+        <div class="p-6 bg-dark text-white">
+          <h3 id="video-title" class="text-xl font-bold mb-2">请选择一个视频观看</h3>
+          <p id="video-description" class="text-gray-300">点击下方视频缩略图开始播放</p>
+        </div>
+      </div>
+      
+      <!-- 视频列表 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 示例视频1 -->
+        <div class="video-item bg-white shadow-lg rounded-lg overflow-hidden cursor-pointer card-hover" data-aos="fade-up" data-aos-delay="100" data-video-src="c:\\Users\\Administrator\\Desktop\\恩实\\video\\" data-video-title="舞台表演精彩瞬间" data-video-description="2023年全国巡演北京站的精彩演出片段，演唱了热门歌曲《星光闪耀》。">
+          <div class="relative">
+            <img src="恩实/stage.jpg" alt="舞台表演" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+              <i class="fa fa-play-circle text-white text-4xl"></i>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">03:45</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-lg mb-1 line-clamp-1">舞台表演精彩瞬间</h3>
+            <p class="text-gray-600 text-sm line-clamp-2">2023年全国巡演北京站的精彩演出片段</p>
+          </div>
+        </div>
+        
+        <!-- 示例视频2 -->
+        <div class="video-item bg-white shadow-lg rounded-lg overflow-hidden cursor-pointer card-hover" data-aos="fade-up" data-aos-delay="200" data-video-src="c:\\Users\\Administrator\\Desktop\\恩实\\video\\" data-video-title="专访：音乐之路" data-video-description="独家专访，讲述恩实的音乐成长历程和创作灵感来源。">
+          <div class="relative">
+            <img src="恩实/profile.jpg" alt="专访" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+              <i class="fa fa-play-circle text-white text-4xl"></i>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">12:30</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-lg mb-1 line-clamp-1">专访：音乐之路</h3>
+            <p class="text-gray-600 text-sm line-clamp-2">独家专访，讲述恩实的音乐成长历程</p>
+          </div>
+        </div>
+        
+        <!-- 示例视频3 -->
+        <div class="video-item bg-white shadow-lg rounded-lg overflow-hidden cursor-pointer card-hover" data-aos="fade-up" data-aos-delay="300" data-video-src="c:\\Users\\Administrator\\Desktop\\恩实\\video\\" data-video-title="日常生活vlog" data-video-description="记录恩实的一天，从早起锻炼到创作音乐的日常点滴。">
+          <div class="relative">
+            <img src="恩实/daily.jpg" alt="日常生活" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+              <i class="fa fa-play-circle text-white text-4xl"></i>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">08:15</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-lg mb-1 line-clamp-1">日常生活vlog</h3>
+            <p class="text-gray-600 text-sm line-clamp-2">记录恩实的一天，从早起锻炼到创作音乐</p>
+          </div>
+        </div>
+        
+        <!-- 示例视频4 -->
+        <div class="video-item bg-white shadow-lg rounded-lg overflow-hidden cursor-pointer card-hover" data-aos="fade-up" data-aos-delay="400" data-video-src="c:\\Users\\Administrator\\Desktop\\恩实\\video\\" data-video-title="新专辑制作花絮" data-video-description="幕后花絮，展示恩实新专辑的录制过程和创作故事。">
+          <div class="relative">
+            <img src="恩实/album.jpg" alt="专辑制作" class="w-full h-48 object-cover">
+            <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+              <i class="fa fa-play-circle text-white text-4xl"></i>
+            </div>
+            <span class="absolute bottom-2 right-2 bg-primary text-white text-xs px-2 py-1 rounded">05:20</span>
+          </div>
+          <div class="p-4">
+            <h3 class="font-bold text-lg mb-1 line-clamp-1">新专辑制作花絮</h3>
+            <p class="text-gray-600 text-sm line-clamp-2">幕后花絮，展示恩实新专辑的录制过程</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 上传视频提示 -->
+      <div class="mt-12 p-6 bg-blue-50 rounded-lg border border-blue-200 text-center" data-aos="fade-up">
+        <i class="fa fa-info-circle text-primary text-2xl mb-4"></i>
+        <h3 class="text-xl font-bold mb-2">如何添加自己的视频？</h3>
+        <p class="text-gray-700 mb-4">您可以将视频文件放在"恩实"文件夹中，然后联系网站管理员更新视频列表。</p>
+        <p class="text-gray-600 text-sm">支持的视频格式：MP4、WebM。建议分辨率：1080p，最大文件大小：200MB。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新资讯 -->
+  <section id="news" class="py-20 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">最新资讯</h2>
+        <div class="w-24 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          了解恩实的最新动态、活动安排和作品发布信息。
+        </p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="news-card bg-white shadow-lg rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+          <img src="恩实/album.jpg" 
+               alt="新专辑发布" 
+               class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <span class="badge bg-primary text-white text-xs font-bold px-2.5 py-0.5 rounded">新专辑</span>
+              <span class="text-gray-500 text-sm ml-auto">2023-06-18</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">张恩实全新专辑《星梦》正式发布</h3>
+            <p class="text-gray-600 mb-4">
+              张恩实的第三张个人专辑《星梦》于6月18日生日当天正式发布，包含10首全新歌曲，展现了她多样化的音乐风格。
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center">
+              阅读更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="news-card bg-white shadow-lg rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+          <img src="恩实/tour.jpg" 
+               alt="全国巡演" 
+               class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <span class="badge bg-secondary text-white text-xs font-bold px-2.5 py-0.5 rounded">演唱会</span>
+              <span class="text-gray-500 text-sm ml-auto">2023-07-10</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">2023"星梦之旅"全国巡演日程公布</h3>
+            <p class="text-gray-600 mb-4">
+              张恩实2023"星梦之旅"全国巡演将于8月启动，首站定于上海，随后将在广州、北京、成都等10个城市开展。
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center">
+              阅读更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div class="news-card bg-white shadow-lg rounded-lg overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+          <img src="恩实/endorsement.jpg" 
+               alt="代言公告" 
+               class="w-full h-48 object-cover">
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <span class="badge bg-accent text-white text-xs font-bold px-2.5 py-0.5 rounded">代言</span>
+              <span class="text-gray-500 text-sm ml-auto">2023-07-05</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">张恩实成为知名动漫品牌形象大使</h3>
+            <p class="text-gray-600 mb-4">
+              张恩实正式成为知名动漫品牌"动漫星球"的形象大使，将参与品牌的一系列推广活动，并为新角色配音。
+            </p>
+            <a href="#" class="text-primary font-medium flex items-center">
+              阅读更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center mt-12">
+        <button id="load-doc-btn" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg inline-block mr-4">
+          查看Word资讯
+        </button>
+        <button id="view-more-images-btn" class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg inline-block">
+          更多图片
+        </button>
+      </div>
+      
+      <!-- Word文档内容展示区域 -->
+      <div id="doc-content" class="mt-12 bg-gray-50 p-6 rounded-lg hidden">
+        <div class="text-right mb-4">
+          <button id="close-doc-btn" class="text-primary hover:text-primary-dark">
+            <i class="fa fa-times"></i> 关闭
+          </button>
+        </div>
+        <div id="document-container" class="prose max-w-none">
+          <h3 class="text-xl font-bold">文档加载中...</h3>
+          <p>请选择要查看的文档：</p>
+          <div id="document-selector" class="mt-4 space-y-4">
+            <div class="bg-white p-4 rounded border flex justify-between items-center">
+              <span class="font-medium">成为闸门弟子的123@.docx</span>
+              <a href="恩实/成为闸门弟子的123@.docx" class="inline-block px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition-colors flex items-center">
+                <i class="fa fa-download mr-2"></i>下载
+              </a>
+            </div>
+            <div class="bg-white p-4 rounded border flex justify-between items-center">
+              <span class="font-medium">致 张老师未来的学生们.docx</span>
+              <a href="恩实/致 张老师未来的学生们.docx" class="inline-block px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition-colors flex items-center">
+                <i class="fa fa-download mr-2"></i>下载
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 趣味测试 -->
+  <section id="test" class="py-20 bg-gradient-to-br from-primary to-secondary text-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">张恩实趣味测试</h2>
+        <div class="w-24 h-1 bg-white mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          测试一下你对张恩实的了解程度，看看你是不是她的真爱粉！
+        </p>
+      </div>
+      
+      <div class="max-w-3xl mx-auto bg-white bg-opacity-10 backdrop-blur-md rounded-xl p-8 shadow-xl">
+        <!-- 测试开始界面 -->
+        <div id="test-start" class="text-center" data-aos="fade-up">
+          <img src="恩实/profile.jpg" 
+               alt="张恩实" 
+               class="w-40 h-40 rounded-full mx-auto mb-6 border-4 border-white">
+          <h3 class="text-2xl font-bold mb-4">准备好挑战了吗？</h3>
+          <p class="mb-8">这个测试包含10道关于张恩实的问题，看看你能得多少分！</p>
+          <button id="start-test-btn" class="bg-white text-primary font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+            开始测试
+          </button>
+        </div>
+        
+        <!-- 测试问题界面 -->
+        <div id="test-questions" class="hidden">
+          <div class="flex justify-between items-center mb-6">
+            <div class="text-lg font-bold">问题 <span id="current-question">1</span>/10</div>
+            <div class="text-lg font-bold">得分: <span id="current-score">0</span></div>
+          </div>
+          
+          <div class="progress-bar mb-8">
+            <div id="progress-bar-fill" class="progress-bar-fill" style="width: 10%"></div>
+          </div>
+          
+          <!-- 问题1 -->
+          <div class="test-question active" data-question="1">
+            <h3 class="text-xl font-bold mb-6">张恩实的生日是哪一天？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 5月20日
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">B.</span> 6月18日
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 7月7日
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 8月15日
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-1">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：B. 6月18日</p>
+                <p class="mt-2">张恩实出生于6月18日，双子座。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题2 -->
+          <div class="test-question" data-question="2">
+            <h3 class="text-xl font-bold mb-6">张恩实的最新专辑名称是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 《梦想起航》
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 《星光闪耀》
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">C.</span> 《星梦》
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 《我的舞台》
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-2">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：C. 《星梦》</p>
+                <p class="mt-2">张恩实的第三张个人专辑《星梦》于2023年6月18日发布。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题3 -->
+          <div class="test-question" data-question="3">
+            <h3 class="text-xl font-bold mb-6">张恩实的星座是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 金牛座
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">B.</span> 双子座
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 巨蟹座
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 狮子座
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-3">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：B. 双子座</p>
+                <p class="mt-2">张恩实出生于6月18日，是双子座。双子座的人通常聪明机智，善于沟通。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题4 -->
+          <div class="test-question" data-question="4">
+            <h3 class="text-xl font-bold mb-6">张恩实的身高是多少？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 158cm
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 162cm
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">C.</span> 178cm
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 168cm
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-4">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：C. 168cm</p>
+                <p class="mt-2">张恩实的身高是178cm。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题5 -->
+          <div class="test-question" data-question="5">
+            <h3 class="text-xl font-bold mb-6">张恩实的特长不包括以下哪项？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 唱歌
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 跳舞
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 配音
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">D.</span> 绘画
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-5">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：D. 绘画</p>
+                <p class="mt-2">张恩实的特长是唱歌、跳舞和配音，绘画是他的爱好之一。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题6 -->
+          <div class="test-question" data-question="6">
+            <h3 class="text-xl font-bold mb-6">张恩实2023年全国巡演的名称是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> "梦想之旅"
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">B.</span> "星梦之旅"
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> "星光闪耀"
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> "恩实与你"
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-6">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：B. "星梦之旅"</p>
+                <p class="mt-2">张恩实2023"星梦之旅"全国巡演将于8月启动，首站定于上海。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题7 -->
+          <div class="test-question" data-question="7">
+            <h3 class="text-xl font-bold mb-6">张恩实代言的动漫品牌是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 动漫世界
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 二次元乐园
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">C.</span> 动漫星球
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 动漫天地
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-7">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：C. 动漫星球</p>
+                <p class="mt-2">张恩实正式成为知名动漫品牌"动漫星球"的形象大使。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题8 -->
+          <div class="test-question" data-question="8">
+            <h3 class="text-xl font-bold mb-6">张恩实的爱好不包括以下哪项？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 阅读
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 绘画
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 照顾猫咪
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">D.</span> 烹饪
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-8">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：D. 烹饪</p>
+                <p class="mt-2">张恩实的爱好是阅读、运动和音乐创作，烹饪不是他的爱好。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题9 -->
+          <div class="test-question" data-question="9">
+            <h3 class="text-xl font-bold mb-6">张恩实的粉丝名称是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">A.</span> 星梦粉
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">B.</span> 祺宝
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 星星
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 梦之队
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-9">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：A. 佳心糖</p>
+                <p class="mt-2">张恩实的粉丝名称是"星梦粉"，寓意着粉丝们像星星一样支持着恩实追逐梦想。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button class="next-question-btn bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                下一题
+              </button>
+            </div>
+          </div>
+          
+          <!-- 问题10 -->
+          <div class="test-question" data-question="10">
+            <h3 class="text-xl font-bold mb-6">张恩实在舞台上最常使用的颜色是什么？</h3>
+            <div class="space-y-4">
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">A.</span> 红色
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="true">
+                <span class="font-bold mr-2">C.</span> 蓝色
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">C.</span> 蓝色
+              </div>
+              <div class="test-option bg-white bg-opacity-20 p-4 rounded-lg border border-white border-opacity-30" data-correct="false">
+                <span class="font-bold mr-2">D.</span> 紫色
+              </div>
+            </div>
+            <div class="mt-6 hidden" id="explanation-10">
+              <div class="bg-white bg-opacity-20 p-4 rounded-lg">
+                <p class="font-bold">正确答案：B. 粉色</p>
+                <p class="mt-2">张恩实在舞台上最常使用蓝色系服装，这与他阳光活力的形象相符。</p>
+              </div>
+            </div>
+            <div class="mt-8 text-center">
+              <button id="show-result-btn" class="bg-white text-primary font-bold py-2 px-6 rounded-full shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1 hidden">
+                查看结果
+              </button>
+            </div>
+          </div>
+          
+          <!-- 测试结果界面 -->
+          <div id="test-result" class="test-result text-center">
+            <h3 class="text-2xl font-bold mb-4">测试结果</h3>
+            <div class="text-6xl font-bold mb-6" id="final-score">0</div>
+            <div class="text-xl mb-8" id="result-message">加载中...</div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+              <div class="character-badge bg-white bg-opacity-20 p-4 rounded-lg">
+                <div class="text-2xl font-bold mb-2">10</div>
+                <p>真爱粉</p>
+              </div>
+              <div class="character-badge bg-white bg-opacity-20 p-4 rounded-lg">
+                <div class="text-2xl font-bold mb-2">8-9</div>
+                <p>忠实粉</p>
+              </div>
+              <div class="character-badge bg-white bg-opacity-20 p-4 rounded-lg">
+                <div class="text-2xl font-bold mb-2">5-7</div>
+                <p>普通粉</p>
+              </div>
+              <div class="character-badge bg-white bg-opacity-20 p-4 rounded-lg">
+                <div class="text-2xl font-bold mb-2">0-4</div>
+                <p>路人粉</p>
+              </div>
+            </div>
+            
+            <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <button id="retry-test-btn" class="bg-white text-primary font-bold py-3 px-8 rounded-full shadow-lg">
+                重新测试
+              </button>
+              <button id="share-result-btn" class="bg-white bg-opacity-20 text-white font-bold py-3 px-8 rounded-full shadow-lg border border-white border-opacity-30">
+                分享结果
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金句论述 -->
+  <section id="quotes" class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">金句论述</h2>
+        <div class="w-24 h-1 bg-white mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-white text-opacity-90 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+          日常金句论述训练展示
+        </p>
+      </div>
+      
+      <!-- 加载状态 -->
+      <div id="quotes-loading" class="text-center py-16">
+        <i class="fa fa-spinner fa-spin text-5xl mb-4"></i>
+        <p class="text-xl">正在加载金句论述...</p>
+      </div>
+      
+      <!-- 金句内容容器 -->
+      <div id="quotes-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 hidden"></div>
+      
+      <!-- 加载更多按钮 -->
+      <div class="text-center mt-12" id="load-more-container">
+        <button id="load-more-btn" class="bg-white bg-opacity-20 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-30 transition-all">
+          加载更多 <i class="fa fa-refresh ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- 金句文档加载脚本 -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // 金句文档列表
+      const quoteDocuments = [
+        "傲慢让别人无法来爱我，偏见让我无法去爱别人。",
+        "一个人总有一天会发现自己是孤零零的一个人。",
+        "一个深刻的灵魂，即使痛苦，也是美的。",
+        "一朵花的美丽在于它曾经凋谢过。",
+        "乞丐并不会妒忌百万富翁，但是他肯定会妒忌收入更高的乞丐。",
+        "人性的确如此，既轻信又爱怀疑，说它软弱它又很顽固，自己打不定主意，为别人做事却又很有决断。",
+        "位我上者，灿烂星空；道德律令，在我心中。—— 康德",
+        "你们同情见不到阳光的瞎子",
+        "你是不是因为太懦弱了，才这样以炫耀自己的痛苦来作为自己的骄傲？",
+        "压倒她的不是重，而是不能承受的生命之轻。",
+        "在满地都是六便士的街上，他抬起头看到了月光。—— 毛姆",
+        "大部分人在二三十岁上就死去了",
+        "如果你还在这个世界存在着，那么这个世界无论什么样对我都是有意义的，但如果你不在了，无论这个世界多么好，它在我眼里也只是一片荒漠，而我就像是一个孤魂野鬼。",
+        "我们老是感到缺乏什么东西而不满足",
+        "旬月里来去，日子都是可以歌唱的旧事。",
+        "时代像筛子，筛得每一个人流离失所，筛得少数人出类拔萃。",
+        "欢乐和忧愁永远是相依相随的，它们不可分割地交织在一起。",
+        "每一天都是一个新的日子",
+        "没有相当程度的孤独是不可能有内心的平和的。",
+        "生命中真正重要的不是你遭遇了什么",
+        "生命只是一连串孤立的片刻，靠着回忆和幻想，许多意义浮现了，然后消失，消失之后又浮现。",
+        "男女之间虽然相爱，却时常想要单独静一下，而一分开，必然招来对方猜忌。",
+        "空冥的猜想可以负载任意的梦景，而实在的答案便会限定出真确的痛苦。",
+        "纯真而不欠闻达，善良而不失坚强，把生命高举在尘俗之上，化于社会之中。",
+        "至于哪件事发生在先，哪件事发生在后，是毫无意义的。历史在行进的时候并不被发现，在被发现的时候已被重组。",
+        "须知参差多态，才是幸福的本源。",
+        "爱是一场博弈，必须保持永远与对方势均力敌，才能长此以往地相依相息，因为过强的对手让人疲惫，太弱的对手令人厌倦。——《简爱》",
+        "与命运争吵的人，永远无法了解自己。—【美】惠德曼",
+        "人类总爱和自己闹对立，他用自己目前的痛苦哄骗自己的希望，又用并不属于自己的前程，来欺骗目前的痛苦。—【法】巴尔扎克",
+        "只有把时间切断的时候，我们才会感到时间的流动和运动。—【法】米歇尔.比托尔",
+        "在瞎子的国度里，独眼龙就是国王。—【法】莫泊桑",
+        "希望是恋人的手杖，带着它前行可以对抗自觉绝望的思想。—【英】莎士比亚",
+        "无论你有多好，总会有不珍惜你的人。幸好，到了最后，所有不珍惜的人，都会成为过去。—— 张小娴",
+        "自尊心是一个人灵魂伟大的杠杆。——别林斯基"
+      ];
+      
+      const quotesContainer = document.getElementById('quotes-container');
+      const quotesLoading = document.getElementById('quotes-loading');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      
+      let currentPage = 0;
+      const itemsPerPage = 9;
+      
+      // 显示金句卡片
+      function displayQuoteCards(documents, startIndex, endIndex) {
+        const batch = documents.slice(startIndex, endIndex);
+        
+        batch.forEach((quoteText, index) => {
+          // 提取作者信息（如果有的话）
+          let author = "— 日常金句";
+          let content = quoteText;
+          
+          // 检查是否包含作者信息
+          const authorMatch = quoteText.match(/——(.+)$/);
+          const dashMatch = quoteText.match(/—【(.+)】$/);
+          const dotDashMatch = quoteText.match(/—【(.+)】\./);
+          
+          if (authorMatch) {
+            author = "— " + authorMatch[1];
+            content = quoteText.replace(/——(.+)$/, '').trim();
+          } else if (dashMatch) {
+            author = "—【" + dashMatch[1] + "】";
+            content = quoteText.replace(/—【(.+)】$/, '').trim();
+          } else if (dotDashMatch) {
+            author = "—【" + dotDashMatch[1] + "】";
+            content = quoteText.replace(/—【(.+)】\.$/, '').trim();
+          }
+          
+          // 创建金句卡片
+          const cardDelay = (startIndex + index) * 100;
+          const card = document.createElement('div');
+          card.className = 'bg-white bg-opacity-10 backdrop-blur-lg rounded-lg p-6 transform transition-all duration-300 hover:scale-105 hover:bg-opacity-20';
+          card.setAttribute('data-aos', 'fade-up');
+          card.setAttribute('data-aos-delay', cardDelay.toString());
+          
+          card.innerHTML = `
+            <div class="text-4xl text-white text-opacity-70 mb-4">"</div>
+            <p class="text-lg mb-6">${content}</p>
+            <div class="flex justify-end">
+              <p class="font-bold">${author}</p>
+            </div>
+          `;
+          
+          quotesContainer.appendChild(card);
+          
+          // 为新添加的元素初始化AOS动画
+          setTimeout(() => {
+            AOS.refresh();
+          }, 100);
+        });
+        
+        // 隐藏加载状态，显示内容
+        if (startIndex === 0) {
+          quotesLoading.classList.add('hidden');
+          quotesContainer.classList.remove('hidden');
+        }
+        
+        // 检查是否还有更多内容
+        if (endIndex >= documents.length) {
+          loadMoreBtn.textContent = '已加载全部';
+          loadMoreBtn.disabled = true;
+          loadMoreBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+      }
+      
+      // 初始加载第一页
+      displayQuoteCards(quoteDocuments, 0, itemsPerPage);
+      currentPage = 1;
+      
+      // 加载更多按钮事件
+      loadMoreBtn.addEventListener('click', function() {
+        const startIndex = currentPage * itemsPerPage;
+        const endIndex = startIndex + itemsPerPage;
+        
+        if (startIndex < quoteDocuments.length) {
+          displayQuoteCards(quoteDocuments, startIndex, endIndex);
+          currentPage++;
+        }
+      });
+      
+      // 尝试直接加载Word文档（备用方案）
+      /* 由于浏览器安全限制，无法直接访问本地文件系统，所以我们使用上面的方式
+      function loadWordDocument(fileName) {
+        const xhr = new XMLHttpRequest();
+        xhr.open('GET', `d:/张恩实/日常金句论述训练展示/${fileName}.docx`, true);
+        xhr.responseType = 'arraybuffer';
+        
+        xhr.onload = function() {
+          if (xhr.status === 200) {
+            const arrayBuffer = xhr.response;
+            
+            mammoth.convertToHtml({
+              arrayBuffer: arrayBuffer
+            })
+            .then(function(result) {
+              // 处理文档内容
+              console.log('Document loaded:', result.value);
+              // 这里可以解析HTML并提取金句内容
+            })
+            .catch(function(error) {
+              console.error('Error loading document:', error);
+            });
+          }
+        };
+        
+        xhr.onerror = function() {
+          console.error('Network error loading document');
+        };
+        
+        xhr.send();
+      }
+      */
+    });
+  </script>
+    </div>
+  </section>
+
+  <!-- 留言板 -->
+  <section id="messages" class="py-20 bg-gray-50">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4" data-aos="fade-up">留言板</h2>
+        <div class="w-24 h-1 bg-primary mx-auto mb-6" data-aos="fade-up" data-aos-delay="100"></div>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+            在这里留下你想对恩实说的话，你的支持是他前进的最大动力！
+          </p>
+      </div>
+      
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-8" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-xl font-bold mb-4">写下你的留言</h3>
+          <form id="message-form">
+            <div class="mb-4">
+              <label for="name" class="block text-gray-700 mb-2">昵称</label>
+              <input type="text" id="name" class="message-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="请输入你的昵称" required>
+            </div>
+            <div class="mb-4">
+              <label for="message" class="block text-gray-700 mb-2">留言内容</label>
+              <textarea id="message" rows="4" class="message-input w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none" placeholder="请输入你想对恩实说的话" required></textarea>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary text-white font-bold py-2 px-6 rounded-full shadow-lg">
+                提交留言
+              </button>
+            </div>
+          </form>
+        </div>
+        
+        <div class="space-y-6">
+          <!-- 留言1 -->
+          <div class="bg-white rounded-lg shadow-lg p-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                  大
+                </div>
+                <div class="ml-3">
+                  <h4 class="font-bold">大白鹅</h4>
+                  <p class="text-gray-500 text-sm">2023-07-15 14:30</p>
+                </div>
+              </div>
+              <div class="bg-primary bg-opacity-10 text-primary text-xs font-bold px-2.5 py-0.5 rounded">
+                官方
+              </div>
+            </div>
+            <div class="mt-4">
+              <p>恩实嘎嘎嘎，把我炖了干嘛！</p>
+            </div>
+            <div class="mt-4 flex items-center">
+              <button class="flex items-center text-gray-500 hover:text-primary">
+                <i class="fa fa-heart-o mr-1"></i> <span>1288008</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- 留言2 -->
+          <div class="bg-white rounded-lg shadow-lg p-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center font-bold">
+                  王
+                </div>
+                <div class="ml-3">
+                  <h4 class="font-bold">王一川</h4>
+                  <p class="text-gray-500 text-sm">2025-11-14 09:15</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <p>恩实以XX之心度君子之腹</p>
+            </div>
+            <div class="mt-4 flex items-center">
+              <button class="flex items-center text-gray-500 hover:text-primary">
+                <i class="fa fa-heart text-primary mr-1"></i> <span>100000</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- 留言3 -->
+          <div class="bg-white rounded-lg shadow-lg p-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="flex justify-between items-start">
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center font-bold">
+                  叶
+                </div>
+                <div class="ml-3">
+                  <h4 class="font-bold">叶推陈</h4>
+                  <p class="text-gray-500 text-sm">2023-07-12 20:45</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4">
+              <p>恩实，叫，恩实，问，恩实，看看大白鹅！</p>
+            </div>
+            <div class="mt-4 flex items-center">
+              <button class="flex items-center text-gray-500 hover:text-primary">
+                <i class="fa fa-heart-o mr-1"></i> <span>0</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <div class="text-center mt-12">
+          <button class="btn-primary text-white font-bold py-3 px-8 rounded-full shadow-lg">
+            查看更多留言
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">张恩实应援站</h3>
+          <p class="text-gray-400 mb-6">
+              官方应援网站，为张恩实提供全方位的支持和宣传。
+          </p>
+          <div class="flex space-x-4">
+            <a href="#" class="social-icon bg-white bg-opacity-10 text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="social-icon bg-white bg-opacity-10 text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-wechat"></i>
+            </a>
+            <a href="#" class="social-icon bg-white bg-opacity-10 text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-instagram"></i>
+            </a>
+            <a href="#" class="social-icon bg-white bg-opacity-10 text-white w-10 h-10 rounded-full flex items-center justify-center">
+              <i class="fa fa-youtube-play"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4">快速链接</h3>
+          <ul class="space-y-2">
+            <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于恩实</a></li>
+            <li><a href="#gallery" class="text-gray-400 hover:text-white transition-colors">相册</a></li>
+            <li><a href="#news" class="text-gray-400 hover:text-white transition-colors">最新资讯</a></li>
+            <li><a href="#test" class="text-gray-400 hover:text-white transition-colors">趣味测试</a></li>
+            <li><a href="#quotes" class="text-gray-400 hover:text-white transition-colors">金句论述</a></li>
+            <li><a href="#messages" class="text-gray-400 hover:text-white transition-colors">留言板</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-4">联系我们</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start">
+              <i class="fa fa-envelope-o text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">contact@zhangenshi.com</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-phone text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">+86 123 4567 8910</span>
+            </li>
+            <li class="flex items-start">
+              <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+              <span class="text-gray-400">北京市朝阳区星光大道123号</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+        <p>&copy; 2023 张恩实应援站. 版权所有.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 图片浏览模态框 -->
+    <div id="image-gallery-modal" class="fixed inset-0 bg-black bg-opacity-90 z-50 flex flex-col items-center justify-center hidden">
+      <button id="close-gallery-btn" class="absolute top-8 right-8 text-white text-4xl hover:text-gray-300 transition-colors">
+        &times;
+      </button>
+      
+      <div class="container max-w-4xl mx-auto">
+        <div class="relative">
+          <button id="prev-image-btn" class="absolute left-0 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-gray-300 transition-colors">
+            &larr;
+          </button>
+          
+          <div class="flex items-center justify-center min-h-[50vh]">
+            <img id="current-image" src="" alt="" class="max-w-full max-h-[70vh] object-contain">
+          </div>
+          
+          <button id="next-image-btn" class="absolute right-0 top-1/2 transform -translate-y-1/2 text-white text-4xl hover:text-gray-300 transition-colors">
+            &rarr;
+          </button>
+          
+          <p id="image-caption" class="text-center text-white mt-4 text-lg"></p>
+        </div>
+        
+        <div id="thumbnail-container" class="flex overflow-x-auto gap-3 mt-8 py-4 justify-center">
+          <!-- 缩略图将通过JavaScript动态生成 -->
+        </div>
+      </div>
+    </div>
+    
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300">
+      <i class="fa fa-arrow-up"></i>
+    </button>
+
+  <script>
+    // 初始化AOS动画库
+    document.addEventListener('DOMContentLoaded', function() {
+      AOS.init({
+        duration: 800,
+        once: true
+      });
+      
+      // 导航菜单切换
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      menuToggle.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+      });
+      
+      // 导航链接点击事件
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          // 关闭移动端菜单
+          mobileMenu.classList.add('hidden');
+        });
+      });
+      
+      // Word文档查看功能
+      const loadDocBtn = document.getElementById('load-doc-btn');
+      const docContent = document.getElementById('doc-content');
+      const closeDocBtn = document.getElementById('close-doc-btn');
+      const docOptions = document.querySelectorAll('.document-option');
+      const docContainer = document.getElementById('document-container');
+      
+      loadDocBtn.addEventListener('click', () => {
+        docContent.classList.remove('hidden');
+        // 平滑滚动到文档内容区域
+        docContent.scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      closeDocBtn.addEventListener('click', () => {
+        docContent.classList.add('hidden');
+      });
+      
+      // 文档下载功能已经直接在HTML中实现，不需要额外的JavaScript处理
+      
+      // 个人信息查看功能
+      const loadPersonalInfoBtn = document.getElementById('load-personal-info-btn');
+      const personalInfoModal = document.getElementById('personal-info-modal');
+      const closeInfoModalBtn = document.getElementById('close-info-modal-btn');
+      const personalInfoOptions = document.querySelectorAll('.personal-info-option');
+      const personalInfoContent = document.getElementById('personal-info-content');
+      
+      loadPersonalInfoBtn.addEventListener('click', () => {
+        personalInfoModal.classList.remove('hidden');
+        // 重置内容
+        personalInfoContent.innerHTML = '<p class="text-gray-500 text-center">请选择一个文件查看详情</p>';
+      });
+      
+      closeInfoModalBtn.addEventListener('click', () => {
+        personalInfoModal.classList.add('hidden');
+      });
+      
+      // 点击模态框外部关闭
+      personalInfoModal.addEventListener('click', (e) => {
+        if (e.target === personalInfoModal) {
+          personalInfoModal.classList.add('hidden');
+        }
+      });
+      
+      personalInfoOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          const fileName = option.getAttribute('data-file');
+          personalInfoContent.innerHTML = `
+            <h4 class="text-lg font-bold mb-2">${fileName}</h4>
+            <p class="text-gray-600 mb-4">由于浏览器安全限制，无法直接读取本地Word文档内容。</p>
+            <p class="text-gray-600 mb-4">您可以下载并查看完整文档：</p>
+            <a href="恩实/${fileName}" class="inline-block mt-4 px-4 py-2 bg-primary text-white rounded hover:bg-primary-dark transition-colors" download>
+              <i class="fa fa-download mr-2"></i>下载文档
+            </a>
+            <div class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-400">
+              <p class="text-blue-700"><i class="fa fa-info-circle mr-2"></i>提示：这些个人信息文件存储在"恩实"文件夹中，可以安全下载查看。</p>
+            </div>
+          `;
+        });
+      });
+      
+      // 视频播放器功能
+      const videoItems = document.querySelectorAll('.video-item');
+      const mainVideo = document.getElementById('main-video');
+      const videoTitle = document.getElementById('video-title');
+      const videoDescription = document.getElementById('video-description');
+      
+      // 改进的文件路径处理函数 - 使用相对路径以适应HTTP服务器环境
+      function getVideoFilePath(fileName) {
+        // 在HTTP服务器环境下使用相对路径
+        return `恩实/video/${fileName}`;
+      }
+      
+      // 默认选择第一个视频
+      if (videoItems.length > 0) {
+        // 触发第一个视频项的点击事件，自动加载第一个视频
+        videoItems[0].click();
+      }
+      
+      videoItems.forEach(item => {
+        item.addEventListener('click', () => {
+          // 移除所有视频项的选中状态
+          videoItems.forEach(i => i.classList.remove('ring-2', 'ring-primary'));
+          
+          // 添加当前视频项的选中状态
+          item.classList.add('ring-2', 'ring-primary');
+          
+          // 获取视频信息
+          const title = item.getAttribute('data-video-title');
+          const description = item.getAttribute('data-video-description');
+          
+          // 根据视频标题构建文件名
+          let videoFileName = '';
+          if (title.includes('舞台')) {
+            videoFileName = 'stage.mp4';
+          } else if (title.includes('专访')) {
+            videoFileName = 'interview.mp4';
+          } else if (title.includes('日常')) {
+            videoFileName = 'daily.mp4';
+          } else if (title.includes('专辑')) {
+            videoFileName = 'album.mp4';
+          } else {
+            videoFileName = 'sample.mp4';
+          }
+          
+          // 构建完整的视频路径
+          const fullVideoPath = getVideoFilePath(videoFileName);
+          console.log('尝试加载视频:', fullVideoPath);
+          
+          // 更新主视频播放器
+          const videoSource = mainVideo.querySelector('source');
+          videoSource.src = fullVideoPath;
+          mainVideo.load();
+          
+          // 尝试播放视频，但处理可能的自动播放限制
+          mainVideo.play().catch(e => {
+            console.log('无法自动播放视频，用户可能需要手动点击播放:', e);
+          });
+          
+          // 更新标题和描述
+          videoTitle.textContent = title;
+          videoDescription.textContent = description;
+        });
+      });
+      
+      // 添加错误处理
+      mainVideo.addEventListener('error', function(e) {
+        console.error('视频加载错误:', e);
+        const errorMessage = `视频加载失败: ${e.target.error.code}`;
+        alert(errorMessage);
+        
+        // 错误代码含义：
+        // 1 = MEDIA_ERR_ABORTED - 用户中止获取过程
+        // 2 = MEDIA_ERR_NETWORK - 下载时网络错误
+        // 3 = MEDIA_ERR_DECODE - 解码错误
+        // 4 = MEDIA_ERR_SRC_NOT_SUPPORTED - 视频格式不支持或文件不存在
+      });
+      
+      // 图片浏览功能
+      const viewMoreImagesBtn = document.getElementById('view-more-images-btn');
+      const galleryModal = document.getElementById('image-gallery-modal');
+      const closeGalleryBtn = document.getElementById('close-gallery-btn');
+      const prevImageBtn = document.getElementById('prev-image-btn');
+      const nextImageBtn = document.getElementById('next-image-btn');
+      const currentImage = document.getElementById('current-image');
+      const imageCaption = document.getElementById('image-caption');
+      const thumbnailContainer = document.getElementById('thumbnail-container');
+      
+      // 恩实文件夹中的图片列表
+      const images = [
+        { src: '恩实/album.jpg', alt: '专辑照片' },
+        { src: '恩实/casual.jpg', alt: '休闲照片' },
+        { src: '恩实/cherry.jpg', alt: '樱花写真' },
+        { src: '恩实/daily.jpg', alt: '日常生活' },
+        { src: '恩实/endorsement.jpg', alt: '代言照片' },
+        { src: '恩实/profile.jpg', alt: '个人形象照' },
+        { src: '恩实/stage.jpg', alt: '舞台表演' },
+        { src: '恩实/tour.jpg', alt: '巡演照片' }
+      ];
+      
+      let currentImageIndex = 0;
+      
+      viewMoreImagesBtn.addEventListener('click', () => {
+        // 初始化图片画廊
+        initGallery();
+        // 显示第一张图片
+        showImage(0);
+        // 显示模态框
+        galleryModal.classList.remove('hidden');
+        // 防止背景滚动
+        document.body.style.overflow = 'hidden';
+      });
+      
+      closeGalleryBtn.addEventListener('click', () => {
+        galleryModal.classList.add('hidden');
+        document.body.style.overflow = 'auto';
+      });
+      
+      prevImageBtn.addEventListener('click', () => {
+        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+        showImage(currentImageIndex);
+      });
+      
+      nextImageBtn.addEventListener('click', () => {
+        currentImageIndex = (currentImageIndex + 1) % images.length;
+        showImage(currentImageIndex);
+      });
+      
+      function initGallery() {
+        // 清空缩略图容器
+        thumbnailContainer.innerHTML = '';
+        
+        // 创建缩略图
+        images.forEach((image, index) => {
+          const thumbnail = document.createElement('div');
+          thumbnail.className = 'thumbnail w-16 h-16 cursor-pointer transition-all border-2 border-transparent';
+          thumbnail.innerHTML = `<img src="${image.src}" alt="${image.alt}" class="w-full h-full object-cover">`;
+          thumbnail.addEventListener('click', () => {
+            currentImageIndex = index;
+            showImage(index);
+          });
+          thumbnailContainer.appendChild(thumbnail);
+        });
+      }
+      
+      function showImage(index) {
+        currentImageIndex = index;
+        currentImage.src = images[index].src;
+        currentImage.alt = images[index].alt;
+        imageCaption.textContent = images[index].alt;
+        
+        // 更新缩略图高亮
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        thumbnails.forEach((thumb, idx) => {
+          thumb.classList.toggle('border-white', idx === index);
+          thumb.classList.toggle('opacity-70', idx !== index);
+        });
+      }
+      
+      // 键盘导航
+      document.addEventListener('keydown', (e) => {
+        if (!galleryModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') {
+            closeGalleryBtn.click();
+          } else if (e.key === 'ArrowLeft') {
+            prevImageBtn.click();
+          } else if (e.key === 'ArrowRight') {
+            nextImageBtn.click();
+          }
+        }
+      });
+      
+      // 返回顶部按钮
+      const backToTopButton = document.getElementById('back-to-top');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTopButton.classList.remove('opacity-0', 'invisible');
+          backToTopButton.classList.add('opacity-100', 'visible');
+        } else {
+          backToTopButton.classList.remove('opacity-100', 'visible');
+          backToTopButton.classList.add('opacity-0', 'invisible');
+        }
+      });
+      
+      backToTopButton.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // 数字计数动画
+      const countElements = document.querySelectorAll('.count-animation');
+      let animated = false;
+      
+      function isInViewport(element) {
+        const rect = element.getBoundingClientRect();
+        return (
+          rect.top <= (window.innerHeight || document.documentElement.clientHeight) * 0.8 &&
+          rect.bottom >= 0
+        );
+      }
+      
+      function animateValue(element, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+          if (!startTimestamp) startTimestamp = timestamp;
+          const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+          const value = Math.floor(progress * (end - start) + start);
+          element.textContent = value;
+          
+          if (progress < 1) {
+            window.requestAnimationFrame(step);
+          }
+        };
+        window.requestAnimationFrame(step);
+      }
+      
+      function checkScroll() {
+        if (!animated && countElements.length > 0 && isInViewport(countElements[0])) {
+          countElements.forEach(element => {
+            const target = parseInt(element.getAttribute('data-target'), 10);
+            animateValue(element, 0, target, 2000);
+          });
+          animated = true;
+        }
+      }
+      
+      checkScroll();
+      window.addEventListener('scroll', checkScroll);
+      
+      // 留言板功能 - 支持留言保存和点赞
+      const messageForm = document.getElementById('message-form');
+      const messagesContainer = document.querySelector('.space-y-6');
+      let messagesPerPage = 3; // 每页显示的留言数量
+      let currentPage = 1; // 当前页码
+      
+      // 从localStorage加载留言
+      function loadMessages(page = 1) {
+        const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+        messagesContainer.innerHTML = ''; // 清空现有留言
+        
+        // 按时间倒序排序
+        const sortedMessages = [...messages].reverse();
+        
+        // 计算分页起始和结束索引
+        const startIndex = (page - 1) * messagesPerPage;
+        const endIndex = startIndex + messagesPerPage;
+        const paginatedMessages = sortedMessages.slice(startIndex, endIndex);
+        
+        // 显示当前页的留言
+        paginatedMessages.forEach((msg) => {
+          const newMessage = document.createElement('div');
+          newMessage.className = 'bg-white rounded-lg shadow-lg p-6';
+          newMessage.setAttribute('data-aos', 'fade-up');
+          newMessage.setAttribute('data-message-id', msg.id);
+          
+          newMessage.innerHTML = `
+            <div class="flex justify-between items-start">
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">
+                  ${msg.name.charAt(0).toUpperCase()}
+                </div>
+                <div class="ml-3">
+                  <h4 class="font-bold">${msg.name}</h4>
+                  <p class="text-gray-500 text-sm">${msg.date}</p>
+                </div>
+              </div>
+              ${msg.isOfficial ? '<div class="bg-primary bg-opacity-10 text-primary text-xs font-bold px-2.5 py-0.5 rounded">官方</div>' : ''}
+            </div>
+            <div class="mt-4">
+              <p>${msg.content}</p>
+            </div>
+            <div class="mt-4 flex items-center">
+              <button class="like-button flex items-center text-gray-500 hover:text-primary">
+                <i class="fa ${msg.liked ? 'fa-heart text-primary' : 'fa-heart-o'} mr-1"></i> <span>${msg.likes}</span>
+              </button>
+            </div>
+          `;
+          
+          messagesContainer.appendChild(newMessage);
+        });
+        
+        // 为点赞按钮添加事件监听
+        addLikeEventListeners();
+        
+        // 显示或隐藏"查看更多"按钮
+        updateLoadMoreButton(sortedMessages.length, page);
+      }
+      
+      // 更新"查看更多"按钮的显示状态
+      function updateLoadMoreButton(totalMessages, currentPage) {
+        let loadMoreButton = document.getElementById('load-more-btn');
+        
+        // 如果按钮不存在，则创建它
+        if (!loadMoreButton) {
+          loadMoreButton = document.createElement('button');
+          loadMoreButton.id = 'load-more-btn';
+          loadMoreButton.className = 'btn-primary text-white font-bold py-2 px-6 rounded-full shadow-lg mx-auto block mt-8';
+          loadMoreButton.textContent = '查看更多留言';
+          loadMoreButton.addEventListener('click', loadMoreMessages);
+          
+          // 将按钮添加到留言容器的后面
+          messagesContainer.parentNode.appendChild(loadMoreButton);
+        }
+        
+        // 根据是否有更多留言来显示或隐藏按钮
+        const hasMoreMessages = totalMessages > currentPage * messagesPerPage;
+        if (hasMoreMessages) {
+          loadMoreButton.classList.remove('hidden');
+        } else {
+          loadMoreButton.classList.add('hidden');
+        }
+      }
+      
+      // 加载更多留言
+      function loadMoreMessages() {
+        currentPage++;
+        loadMessages(currentPage);
+        
+        // 重新初始化AOS动画
+        AOS.refresh();
+        
+        // 滚动到新加载的留言
+        setTimeout(() => {
+          const loadMoreButton = document.getElementById('load-more-btn');
+          if (loadMoreButton && !loadMoreButton.classList.contains('hidden')) {
+            loadMoreButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, 300);
+      }
+      
+      // 添加点赞事件监听器
+      function addLikeEventListeners() {
+        document.querySelectorAll('.like-button').forEach(button => {
+          button.addEventListener('click', function() {
+            const messageId = this.closest('[data-message-id]').getAttribute('data-message-id');
+            const likeCountElement = this.querySelector('span');
+            const heartIcon = this.querySelector('i');
+            
+            // 更新localStorage中的点赞数
+            const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+            const messageIndex = messages.findIndex(msg => msg.id === messageId);
+            
+            if (messageIndex !== -1) {
+              const message = messages[messageIndex];
+              // 检查是否已经点赞
+              if (!message.liked) {
+                message.likes++;
+                message.liked = true;
+                likeCountElement.textContent = message.likes;
+                heartIcon.classList.remove('fa-heart-o');
+                heartIcon.classList.add('fa-heart', 'text-primary');
+                localStorage.setItem('messages', JSON.stringify(messages));
+              }
+            }
+          });
+        });
+      }
+      
+      // 初始化官方留言（如果localStorage为空）
+      function initializeOfficialMessages() {
+        if (!localStorage.getItem('messages')) {
+          const officialMessages = [
+            {
+              id: '1',
+              name: '大白鹅',
+              content: '恩实嘎嘎嘎，把我炖了干嘛！',
+              date: '2023-07-15 14:30',
+              likes: 1288008,
+              liked: false,
+              isOfficial: true
+            },
+            {
+              id: '2',
+              name: '王一川',
+              content: '恩实以XX之心度君子之腹',
+              date: '2025-11-14 09:15',
+              likes: 100000,
+              liked: true,
+              isOfficial: false
+            },
+            {
+              id: '3',
+              name: '叶推陈',
+              content: '恩实，叫，恩实，问，恩实，看看大白鹅！',
+              date: '2023-07-12 20:45',
+              likes: 0,
+              liked: false,
+              isOfficial: false
+            },
+            {
+              id: '4',
+              name: '恩实',
+              content: '感谢大家的支持！',
+              date: '2025-10-12 20:45',
+              likes: 100000,
+              liked: false,
+              isOfficial: true
+            }
+          ];
+          localStorage.setItem('messages', JSON.stringify(officialMessages));
+        }
+      }
+      
+      // 初始化留言板
+      if (messageForm) {
+        // 强制更新官方留言
+        localStorage.removeItem('messages'); // 清除现有数据
+        initializeOfficialMessages();
+        
+        // 加载留言
+        loadMessages(1);
+        
+        // 表单提交事件
+        messageForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const nameInput = document.getElementById('name');
+          const messageInput = document.getElementById('message');
+          
+          const name = nameInput.value.trim();
+          const message = messageInput.value.trim();
+          
+          if (name && message) {
+            // 创建新留言对象
+            const now = new Date();
+            const dateString = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            
+            const newMessage = {
+              id: Date.now().toString(), // 使用时间戳作为唯一ID
+              name: name,
+              content: message,
+              date: dateString,
+              likes: 0,
+              liked: false,
+              isOfficial: false
+            };
+            
+            // 获取现有留言并添加新留言
+            const messages = JSON.parse(localStorage.getItem('messages') || '[]');
+            messages.push(newMessage);
+            
+            // 保存到localStorage
+            localStorage.setItem('messages', JSON.stringify(messages));
+            
+            // 重置页码并重新加载留言，确保新留言显示在第一页
+            currentPage = 1;
+            loadMessages(1);
+            
+            // 重新初始化AOS动画
+            AOS.refresh();
+            
+            // 重置表单
+            nameInput.value = '';
+            messageInput.value = '';
+            
+            // 显示成功提示
+            alert('留言提交成功！现在留言可以保存了！');
+          }
+        });
+      }
+      
+      // 趣味测试功能
+      const startTestBtn = document.getElementById('start-test-btn');
+      const testStart = document.getElementById('test-start');
+      const testQuestions = document.getElementById('test-questions');
+      const testResult = document.getElementById('test-result');
+      const showResultBtn = document.getElementById('show-result-btn');
+      const retryTestBtn = document.getElementById('retry-test-btn');
+      const shareResultBtn = document.getElementById('share-result-btn');
+      const finalScore = document.getElementById('final-score');
+      const resultMessage = document.getElementById('result-message');
+      const currentQuestionElement = document.getElementById('current-question');
+      const currentScoreElement = document.getElementById('current-score');
+      const progressBarFill = document.getElementById('progress-bar-fill');
+      
+      let currentQuestion = 1;
+      let score = 0;
+      const totalQuestions = 10;
+      
+      // 开始测试
+      startTestBtn.addEventListener('click', function() {
+        testStart.classList.add('hidden');
+        testQuestions.classList.remove('hidden');
+        showQuestion(currentQuestion);
+      });
+      
+      // 显示问题
+      function showQuestion(questionNumber) {
+        const questions = document.querySelectorAll('.test-question');
+        questions.forEach(question => {
+          question.classList.remove('active');
+        });
+        
+        const currentQuestionElement = document.querySelector(`.test-question[data-question="${questionNumber}"]`);
+        currentQuestionElement.classList.add('active');
+        
+        // 更新问题编号和进度条
+        document.getElementById('current-question').textContent = questionNumber;
+        progressBarFill.style.width = `${(questionNumber / totalQuestions) * 100}%`;
+        
+        // 重置选项状态
+        const options = currentQuestionElement.querySelectorAll('.test-option');
+        options.forEach(option => {
+          option.classList.remove('selected', 'correct', 'incorrect');
+          option.style.pointerEvents = 'auto';
+        });
+        
+        // 隐藏解释和下一题按钮
+        const explanation = document.getElementById(`explanation-${questionNumber}`);
+        if (explanation) {
+          explanation.classList.add('hidden');
+        }
+        
+        const nextButton = currentQuestionElement.querySelector('.next-question-btn');
+        if (nextButton) {
+          nextButton.classList.add('hidden');
+        }
+        
+        if (showResultBtn) {
+          showResultBtn.classList.add('hidden');
+        }
+      }
+      
+      // 选项点击事件
+      document.querySelectorAll('.test-option').forEach(option => {
+        option.addEventListener('click', function() {
+          const questionNumber = parseInt(this.closest('.test-question').getAttribute('data-question'), 10);
+          const isCorrect = this.getAttribute('data-correct') === 'true';
+          
+          // 禁用所有选项
+          const options = this.closest('.test-question').querySelectorAll('.test-option');
+          options.forEach(opt => {
+            opt.style.pointerEvents = 'none';
+          });
+          
+          // 标记选中的选项
+          this.classList.add('selected');
+          
+          // 显示正确/错误
+          if (isCorrect) {
+            this.classList.add('correct');
+            score++;
+            currentScoreElement.textContent = score;
+          } else {
+            this.classList.add('incorrect');
+            
+            // 显示正确答案
+            options.forEach(opt => {
+              if (opt.getAttribute('data-correct') === 'true') {
+                opt.classList.add('correct');
+              }
+            });
+          }
+          
+          // 显示解释
+          const explanation = document.getElementById(`explanation-${questionNumber}`);
+          if (explanation) {
+            explanation.classList.remove('hidden');
+          }
+          
+          // 显示下一题或查看结果按钮
+          if (questionNumber < totalQuestions) {
+            const nextButton = this.closest('.test-question').querySelector('.next-question-btn');
+            if (nextButton) {
+              nextButton.classList.remove('hidden');
+            }
+          } else {
+            if (showResultBtn) {
+              showResultBtn.classList.remove('hidden');
+            }
+          }
+        });
+      });
+      
+      // 下一题按钮点击事件
+      document.querySelectorAll('.next-question-btn').forEach(button => {
+        button.addEventListener('click', function() {
+          currentQuestion++;
+          showQuestion(currentQuestion);
+        });
+      });
+      
+      // 查看结果按钮点击事件
+      if (showResultBtn) {
+        showResultBtn.addEventListener('click', function() {
+          testQuestions.classList.add('hidden');
+          testResult.classList.remove('hidden');
+          
+          // 显示最终得分
+          finalScore.textContent = `${score}/${totalQuestions}`;
+          
+          // 显示结果消息
+          let message = '';
+          let characterIndex = 0;
+          
+          if (score === totalQuestions) {
+            message = '太棒了！你是张恩实的真爱粉！';
+            characterIndex = 0;
+          } else if (score >= 8) {
+            message = '很好！你是张恩实的忠实粉丝！';
+            characterIndex = 1;
+          } else if (score >= 5) {
+            message = '不错！你是张恩实的普通粉丝！';
+            characterIndex = 2;
+          } else {
+            message = '加油！多了解一下张恩实吧！';
+            characterIndex = 3;
+          }
+          
+          resultMessage.textContent = message;
+          
+          // 高亮对应的粉丝等级
+          const characterBadges = document.querySelectorAll('.character-badge');
+          characterBadges.forEach((badge, index) => {
+            badge.classList.add('show');
+            if (index === characterIndex) {
+              badge.classList.add('bg-primary', 'bg-opacity-30');
+            }
+          });
+          
+          // 创建庆祝效果
+          createConfetti();
+        });
+      }
+      
+      // 重新测试按钮点击事件
+      if (retryTestBtn) {
+        retryTestBtn.addEventListener('click', function() {
+          testResult.classList.add('hidden');
+          testStart.classList.remove('hidden');
+          
+          // 重置分数和问题
+          currentQuestion = 1;
+          score = 0;
+          currentScoreElement.textContent = '0';
+        });
+      }
+      
+      // 分享结果按钮点击事件
+      if (shareResultBtn) {
+        shareResultBtn.addEventListener('click', function() {
+          alert(`我在张恩实趣味测试中获得了 ${score}/${totalQuestions} 分！快来挑战吧！`);
+        });
+      }
+      
+      // 创建庆祝效果
+      function createConfetti() {
+        const colors = ['#FF6B8B', '#6BCEFF', '#FFD166', '#2ECC71', '#9B59B6'];
+        
+        for (let i = 0; i < 100; i++) {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          
+          // 随机颜色
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          confetti.style.backgroundColor = color;
+          
+          // 随机大小
+          const size = Math.random() * 10 + 5;
+          confetti.style.width = `${size}px`;
+          confetti.style.height = `${size}px`;
+          
+          // 随机位置
+          const startPositionX = Math.random() * window.innerWidth;
+          confetti.style.left = `${startPositionX}px`;
+          
+          // 随机动画延迟和持续时间
+          const delay = Math.random() * 3;
+          const duration = Math.random() * 3 + 2;
+          confetti.style.animationDelay = `${delay}s`;
+          confetti.style.animationDuration = `${duration}s`;
+          
+          document.body.appendChild(confetti);
+          
+          // 动画结束后移除元素
+          setTimeout(() => {
+            confetti.remove();
+          }, (delay + duration) * 1000);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
